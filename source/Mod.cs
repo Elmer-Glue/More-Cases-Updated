@@ -18,7 +18,7 @@ public class Mod(
         await wttCommon.CustomItemServiceExtended.CreateCustomItems(assembly);
 
         logger.Success(
-            "[Randomizzatore-MoreCases-3.0.0] Successfully added all cases and assorts to traders!"
+            "[Randomizzatore-MoreCases-4.0.0] Successfully added all cases and assorts to traders!"
         );
     }
 }

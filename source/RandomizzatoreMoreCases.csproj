@@ -6,14 +6,19 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>RandomizzatoreMoreCases</RootNamespace>
     <AssemblyName>RandomizzatoreMoreCases</AssemblyName>
+    <OutputType>Library</OutputType>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Version>4.0.0</Version>
   </PropertyGroup>
 
   <!-- Game install location. Override without editing this file via:
        dotnet build -p:GameDir="D:\Other\Path"  (or a GameDir environment variable) -->
   <PropertyGroup>
-    <GameDir Condition="'$(GameDir)' == ''">C:\Games\SPT\SPT 41\SPT 41 Game</GameDir>
+    <GameDir Condition="'$(GameDir)' == ''">D:\SPT_5.0</GameDir>
     <SptServerDir>$(GameDir)\SPT_Runtime</SptServerDir>
     <SptModsDir>$(SptServerDir)\user\mods</SptModsDir>
+    <ModDeployDir>$(SptModsDir)\RandomizzatoreMoreCases</ModDeployDir>
+    <ModPackageDir>$(MSBuildProjectDirectory)\..\mod-package</ModPackageDir>
   </PropertyGroup>
 
   <ItemGroup>
@@ -54,6 +59,18 @@
            Text="SPTarkov.Server.Core.dll not found in $(SptServerDir)." />
     <Error Condition="!Exists('$(SptModsDir)\WTT-ServerCommonLib\WTT-ServerCommonLib.dll')"
            Text="WTT-ServerCommonLib.dll not found in $(SptModsDir)\WTT-ServerCommonLib. Install the WTT-ServerCommonLib mod in that game folder first." />
+  </Target>
+
+  <Target Name="DeployToSPT" AfterTargets="Build" Condition="Exists('$(SptModsDir)')">
+    <MakeDir Directories="$(ModDeployDir)\bundles;$(ModDeployDir)\db\CustomItems" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModDeployDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(ModPackageDir)\bundles.json" DestinationFolder="$(ModDeployDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(ModPackageDir)\db\CustomItems\morecases.json" DestinationFolder="$(ModDeployDir)\db\CustomItems" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\..\LICENSE" DestinationFolder="$(ModDeployDir)" SkipUnchangedFiles="true" />
+    <ItemGroup>
+      <BundleFiles Include="$(ModPackageDir)\bundles\*.bundle" />
+    </ItemGroup>
+    <Copy SourceFiles="@(BundleFiles)" DestinationFolder="$(ModDeployDir)\bundles" SkipUnchangedFiles="true" />
   </Target>
 
 </Project>

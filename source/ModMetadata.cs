@@ -9,9 +9,9 @@ public record ModMetadata : IModMetadata
     public string Name { get; init; } = "MoreCases";
     public string Author { get; init; } = "Randomizzatore";
     public List<string>? Contributors { get; init; } = null;
-    public SemanticVersioning.Version Version { get; init; } = new("3.0.0");
+    public SemanticVersioning.Version Version { get; init; } = new("4.0.0");
 
-    public Range SptVersion { get; init; } = new("~4.1.0");
+    public Range SptVersion { get; init; } = new("~5.0.0");
 
     public List<string>? Incompatibilities { get; init; } = null;
 
@@ -21,6 +21,6 @@ public record ModMetadata : IModMetadata
 
     public Dictionary<string, Range>? ModDependencies { get; init; } = new()
     {
-        { "com.wtt.commonlib", new Range("~3.0.0") }
+        { "com.wtt.commonlib", new Range("~4.0.0") }
     };
 }

@@ -794,8 +794,6 @@
             "unlimitedCount": true,
             "stackObjectsCount": 999999,
             "buyRestrictionMax": 1,
-            "buyRestrictionCurrent": 0,
-            "buyRestrictionMax": 1,
             "buyRestrictionCurrent": 0
           },
           "barters": [
@@ -930,82 +928,6 @@
             {
               "count": 1,
               "_tpl": "6389c8c5dbfd5e4b95197e6b"
-            }
-          ]
-        }
-      }
-    }
-  },
-  "9356c871d08f21db38e4c6ec": {
-    "itemTplToClone": "5b7c710788a4506dec015957",
-    "parentId": "5795f317245977243854e041",
-    "handbookParentId": "5b5f6fa186f77409407a7eb7",
-    "overrideProperties": {
-      "Width": 3,
-      "Height": 2,
-      "Weight": 3,
-      "Prefab": {
-        "path": "small_toolbox.bundle",
-        "rcid": ""
-      },
-      "Grids": [
-        {
-          "_id": "toolboxgrid",
-          "_name": "main",
-          "_parent": "9356c871d08f21db38e4c6ec",
-          "_proto": "55d329c24bdc2d892f8b4567",
-          "_props": {
-            "cellsH": 8,
-            "cellsV": 8,
-            "minCount": 0,
-            "maxCount": 0,
-            "maxWeight": 0,
-            "isSortingTable": false,
-            "filters": [
-              {
-                "Filter": [
-                  "5448eb774bdc2d0a728b4567",
-                  "5448ecbe4bdc2d60728b4568",
-                  "5447e0e74bdc2d3c308b4567"
-                ],
-                "ExcludedFilter": [
-                  "5448bf274bdc2dfc2f8b456a"
-                ]
-              }
-            ]
-          }
-        }
-      ],
-      "BackgroundColor": "blue"
-    },
-    "locales": {
-      "en": {
-        "name": "Toolbox",
-        "shortName": "Toolbox",
-        "description": "When he started his business, Skier didn't know where to put all his junk/random items. He began using this toolbox, stashing all sorts of things in it. It's always been handy for him, but now he owns massive warehouses run by hundreds of workers. You can make good use of it if you want!"
-      }
-    },
-    "fleaPriceRoubles": 300000,
-    "handbookPriceRoubles": 150000,
-    "addtoTraders": true,
-    "traders": {
-      "SKIER": {
-        "7e6037325c2610d7ed2e39d1": {
-          "barterSettings": {
-            "loyalLevel": 1,
-            "unlimitedCount": true,
-            "stackObjectsCount": 999999,
-            "buyRestrictionMax": 2,
-            "buyRestrictionCurrent": 0
-          },
-          "barters": [
-            {
-              "count": 1,
-              "_tpl": "62a0a0bb621468534a797ad5"
-            },
-            {
-              "count": 3,
-              "_tpl": "590c2e1186f77425357b6124"
             }
           ]
         }
